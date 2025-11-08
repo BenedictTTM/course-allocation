@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: course-allocation
+
+  # PostgreSQL Database Configuration (Production)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/courseallocation
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: postgres
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 20000
+
+  # JPA Configuration for PostgreSQL
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: false
+
+  # SQL Script Initialization
+  sql:
+    init:
+      mode: never
+
+# Server Configuration
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: never
+
+# Logging Configuration
+logging:
+  level:
+    com.example.allocation: INFO
+    org.springframework.web: WARN
+    org.hibernate.SQL: INFO
